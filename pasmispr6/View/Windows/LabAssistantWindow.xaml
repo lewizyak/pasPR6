@@ -1,0 +1,112 @@
+﻿<Window x:Class="pasmispr6.View.Windows.LabAssistantWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:pasmispr6.View.Windows"
+        mc:Ignorable="d"
+       Title="Не навреди - Приём отходов" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка с информацией о пользователе -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Лаборант: " FontWeight="Bold"/>
+            <TextBlock x:Name="txtUserName" Text="{Binding FullName}"/>
+            <TextBlock Text=" | Время сеанса: " Margin="20,0,0,0"/>
+            <TextBlock x:Name="txtTimer" Text="00:00" Foreground="Green"/>
+            <Button x:Name="btnLogout" Content="Выход" Width="80" Margin="20,0,0,0" 
+                    Click="btnLogout_Click_1"  HorizontalAlignment="Right"/>
+        </StackPanel>
+
+        <!-- Панель заказа -->
+        <GroupBox Grid.Row="1" Header="Новый заказ" Margin="0,5">
+            <Grid Margin="5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Код кейса -->
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Код кейса:" 
+                           VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="txtCaseCode" Height="25"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" x:Name="txtCaseHint" 
+                           Text="Подсказка: №" Foreground="Gray" Margin="10,0,0,0"/>
+
+                <!-- Клиент -->
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Клиент:" 
+                           VerticalAlignment="Center" Margin="0,5,10,0"/>
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="txtClientSearch" 
+                         Height="25" Margin="0,5,0,0" TextChanged="txtClientSearch_TextChanged"/>
+                <Button Grid.Row="1" Grid.Column="2" Content="Новый клиент" Name="BtnAddClient" 
+                          Width="100" Margin="10,5,110,0" Click="BtnAddClient_Click"/>
+                <Button Grid.Row="1" Grid.Column="2" Content="Редактировать" 
+                           Width="100" Margin="110,5,0,0" Click="btnEditClient_Click"
+                           IsEnabled="False" x:Name="btnEditClient"/>
+
+                <!-- Результаты поиска клиента -->
+                <ListBox Grid.Row="2" Grid.Column="1" x:Name="listClients" 
+                         Height="60" Margin="0,5,0,0" Visibility="Collapsed" 
+                         SelectionChanged="listClients_SelectionChanged"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Услуги -->
+        <GroupBox Grid.Row="2" Header="Услуги" Margin="0,5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Поиск услуги -->
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Text="Поиск услуги:" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtServiceSearch" Width="200" Margin="10,0,0,0" 
+                             TextChanged="txtServiceSearch_TextChanged"/>
+                </StackPanel>
+
+                <!-- Список услуг -->
+                <DataGrid Grid.Row="1" x:Name="dgServices" AutoGenerateColumns="False" 
+                          IsReadOnly="True" SelectionMode="Single"  SelectionUnit="FullRow" SelectionChanged="dgServices_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="60"/>
+                        <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="80"/>
+                        <DataGridTextColumn Header="Срок" Binding="{Binding DurationDays}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Выбранные услуги -->
+                <StackPanel Grid.Row="2" Margin="0,5,0,0">
+                    <TextBlock Text="Выбранные услуги:" FontWeight="Bold"/>
+                    <ListBox x:Name="listSelectedServices" Height="80" SelectionChanged="listSelectedServices_SelectionChanged"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Итог -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" 
+                    Margin="0,10,0,0">
+            <TextBlock Text="Итого: " FontSize="16" FontWeight="Bold"/>
+            <TextBlock x:Name="txtTotal" Text="0.00 руб." FontSize="16" 
+                       Foreground="Green" FontWeight="Bold" Margin="0,0,20,0"/>
+            <Button x:Name="btnSave" Content="Сохранить заказ" Width="120" 
+                    Height="35" Click="btnSave_Click"  Background="Green" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</Window>

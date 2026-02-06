@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="21f79411e0ca4e929c5bc10f20bd8c53" Name="Diagram1">
+        <EntityTypeShape EntityType="user22Model.Clientse" Width="1.5" PointX="3" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="user22Model.Companies" Width="1.5" PointX="0.75" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="user22Model.LoginHistory" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="user22Model.Orderse" Width="1.5" PointX="5.25" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="user22Model.OrderServicese" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="user22Model.ResearchResults" Width="1.5" PointX="5.25" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="user22Model.Servicese" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="user22Model.Userse" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="user22Model.Utilizerse" Width="1.5" PointX="0.75" PointY="5.75" IsExpanded="true" />
+        <AssociationConnector Association="user22Model.FK__Clientse__Compan__6F2063EF" ManuallyRouted="false" />
+        <AssociationConnector Association="user22Model.FK__Orderse__ClientI__02333863" ManuallyRouted="false" />
+        <AssociationConnector Association="user22Model.FK__Orderse__Created__06F7ED80" ManuallyRouted="false" />
+        <AssociationConnector Association="user22Model.FK__OrderServ__Servi__0AC87E64" ManuallyRouted="false" />
+        <AssociationConnector Association="user22Model.FK__OrderServ__Utili__0CB0C6D6" ManuallyRouted="false" />
+        <AssociationConnector Association="user22Model.FK__ResearchR__Order__1269A02C" ManuallyRouted="false" />
+        <AssociationConnector Association="user22Model.FK__ResearchR__LabRe__1451E89E" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,70 @@
+﻿<Window x:Class="pasmispr6.View.Windows.AccountantWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:pasmispr6.View.Windows"
+        mc:Ignorable="d"
+        Title="Не навреди - Бухгалр" Height="601" Width="821"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Бухгалтер: " FontWeight="Bold"/>
+            <TextBlock x:Name="txtAccountantName"/>
+            <Button Content="Выход" Width="80" Margin="20,0,0,0" Click="LogUot_Click"  Name="LogUot"/>
+        </StackPanel>
+
+        <!-- Поиск клиента -->
+        <GroupBox Grid.Row="1" Header="Выбор клиента" Margin="0,5">
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <TextBlock Text="ФИО клиента:" VerticalAlignment="Center"/>
+                <TextBox x:Name="txtSearchClient" Width="200" Margin="10,0" 
+                         TextChanged="TxtSearchClient_TextChanged"/>
+                <DatePicker x:Name="dpStart" Margin="10,0,0,0"/>
+                <TextBlock Text="-" VerticalAlignment="Center" Margin="5,0"/>
+                <DatePicker x:Name="dpEnd"/>
+                <Button Content="Сформировать счет" Width="120" Margin="20,0,0,0" 
+                        Background="Green" Foreground="White" Name="report" Click="report_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Найденный клиент -->
+        <Border Grid.Row="2" Background="#FFF0F0F0" CornerRadius="5" Margin="0,5" Padding="10">
+            <StackPanel>
+                <TextBlock x:Name="txtClientInfo" Text="Клиент не выбран" FontWeight="Bold"/>
+                <TextBlock x:Name="txtClientPhone" Text=""/>
+                <TextBlock x:Name="txtClientEmail" Text=""/>
+            </StackPanel>
+        </Border>
+
+        <!-- Список услуг за период -->
+        <DataGrid Grid.Row="3" x:Name="dgServices" AutoGenerateColumns="False" 
+                  IsReadOnly="True" Margin="0,5">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата" Binding="{Binding Date}" Width="120"/>
+                <DataGridTextColumn Header="Код кейса" Binding="{Binding CaseCode}" Width="100"/>
+                <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="*"/>
+                <DataGridTextColumn Header="Стоимость" Binding="{Binding Cost}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Итог и кнопки -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+            <TextBlock Text="Итого к оплате: " FontSize="16"/>
+            <TextBlock x:Name="txtTotal" Text="0.00 руб." FontSize="16" 
+                       FontWeight="Bold" Foreground="Green" Margin="0,0,20,0"/>
+            <Button Content="Сохранить PDF" Width="100" Margin="0,0,10,0" 
+                    Click="pdf_Click"  Name="pdf"/>
+            <Button Content="Экспорт CSV" Width="100" Click="scv_Click"  Name="scv"/>
+        </StackPanel>
+    </Grid>
+</Window>

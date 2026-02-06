@@ -1,0 +1,668 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище user22Model" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Clientse">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="BirthDate" Type="date" />
+          <Property Name="PassportData" Type="nvarchar" MaxLength="20" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="CompanyId" Type="int" />
+          <Property Name="IsDeleted" Type="bit" />
+        </EntityType>
+        <EntityType Name="Companies">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="300" />
+          <Property Name="INN" Type="nvarchar" MaxLength="12" />
+          <Property Name="BankAccount" Type="nvarchar" MaxLength="20" />
+          <Property Name="BIK" Type="nvarchar" MaxLength="9" />
+          <Property Name="IsDeleted" Type="bit" />
+        </EntityType>
+        <EntityType Name="LoginHistory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserLogin" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="UserType" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="AttemptTime" Type="datetime2" Precision="7" />
+          <Property Name="IP" Type="nvarchar" MaxLength="50" />
+          <Property Name="IsSuccess" Type="bit" Nullable="false" />
+          <Property Name="ErrorMessage" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Orderse">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClientId" Type="int" />
+          <Property Name="CaseCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime2" Precision="7" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="TotalDays" Type="int" />
+          <Property Name="IsDeleted" Type="bit" />
+          <Property Name="CreatedByUserId" Type="int" />
+        </EntityType>
+        <EntityType Name="OrderServicese">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderId" Type="int" />
+          <Property Name="ServiceCode" Type="int" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="UtilizerId" Type="int" />
+          <Property Name="SentToUtilizerTime" Type="datetime2" Precision="7" />
+          <Property Name="CompletedTime" Type="datetime2" Precision="7" />
+          <Property Name="ResearchResultJson" Type="nvarchar(max)" />
+          <Property Name="IsApproved" Type="bit" />
+          <Property Name="Cost" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="ResearchResults">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrderServiceId" Type="int" />
+          <Property Name="Density" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="Dispersity" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="MercuryConc" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="CreosoteConc" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="PotassiumConc" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="HeavyMetalsConc" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="ResearchDate" Type="datetime2" Precision="7" />
+          <Property Name="LabResearcherId" Type="int" />
+        </EntityType>
+        <EntityType Name="Servicese">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="DurationDays" Type="int" />
+          <Property Name="StdDeviation" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="AvailableUtilizers" Type="nvarchar" MaxLength="100" />
+          <Property Name="IsDeleted" Type="bit" />
+        </EntityType>
+        <EntityType Name="Userse">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="IP" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastEnterDate" Type="datetime2" Precision="7" />
+          <Property Name="ServicesJson" Type="nvarchar(max)" />
+          <Property Name="RoleType" Type="int" />
+          <Property Name="PhotoPath" Type="nvarchar" MaxLength="255" />
+          <Property Name="IsBlocked" Type="bit" />
+          <Property Name="IsDeleted" Type="bit" />
+        </EntityType>
+        <EntityType Name="Utilizerse">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="MaxParallelTasks" Type="int" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <Association Name="FK__Clientse__Compan__6F2063EF">
+          <End Role="Companies" Type="Self.Companies" Multiplicity="0..1" />
+          <End Role="Clientse" Type="Self.Clientse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Companies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Clientse">
+              <PropertyRef Name="CompanyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Orderse__ClientI__02333863">
+          <End Role="Clientse" Type="Self.Clientse" Multiplicity="0..1" />
+          <End Role="Orderse" Type="Self.Orderse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clientse">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Orderse">
+              <PropertyRef Name="ClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Orderse__Created__06F7ED80">
+          <End Role="Userse" Type="Self.Userse" Multiplicity="0..1" />
+          <End Role="Orderse" Type="Self.Orderse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Userse">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Orderse">
+              <PropertyRef Name="CreatedByUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderServ__Servi__0AC87E64">
+          <End Role="Servicese" Type="Self.Servicese" Multiplicity="0..1" />
+          <End Role="OrderServicese" Type="Self.OrderServicese" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Servicese">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="OrderServicese">
+              <PropertyRef Name="ServiceCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderServ__Utili__0CB0C6D6">
+          <End Role="Utilizerse" Type="Self.Utilizerse" Multiplicity="0..1" />
+          <End Role="OrderServicese" Type="Self.OrderServicese" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Utilizerse">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="OrderServicese">
+              <PropertyRef Name="UtilizerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ResearchR__LabRe__1451E89E">
+          <End Role="Userse" Type="Self.Userse" Multiplicity="0..1" />
+          <End Role="ResearchResults" Type="Self.ResearchResults" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Userse">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ResearchResults">
+              <PropertyRef Name="LabResearcherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ResearchR__Order__1269A02C">
+          <End Role="OrderServicese" Type="Self.OrderServicese" Multiplicity="0..1" />
+          <End Role="ResearchResults" Type="Self.ResearchResults" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderServicese">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ResearchResults">
+              <PropertyRef Name="OrderServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user22ModelContainer">
+          <EntitySet Name="Clientse" EntityType="Self.Clientse" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Companies" EntityType="Self.Companies" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoginHistory" EntityType="Self.LoginHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Orderse" EntityType="Self.Orderse" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderServicese" EntityType="Self.OrderServicese" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ResearchResults" EntityType="Self.ResearchResults" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Servicese" EntityType="Self.Servicese" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Userse" EntityType="Self.Userse" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Utilizerse" EntityType="Self.Utilizerse" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Clientse__Compan__6F2063EF" Association="Self.FK__Clientse__Compan__6F2063EF">
+            <End Role="Companies" EntitySet="Companies" />
+            <End Role="Clientse" EntitySet="Clientse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Orderse__ClientI__02333863" Association="Self.FK__Orderse__ClientI__02333863">
+            <End Role="Clientse" EntitySet="Clientse" />
+            <End Role="Orderse" EntitySet="Orderse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Orderse__Created__06F7ED80" Association="Self.FK__Orderse__Created__06F7ED80">
+            <End Role="Userse" EntitySet="Userse" />
+            <End Role="Orderse" EntitySet="Orderse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderServ__Servi__0AC87E64" Association="Self.FK__OrderServ__Servi__0AC87E64">
+            <End Role="Servicese" EntitySet="Servicese" />
+            <End Role="OrderServicese" EntitySet="OrderServicese" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderServ__Utili__0CB0C6D6" Association="Self.FK__OrderServ__Utili__0CB0C6D6">
+            <End Role="Utilizerse" EntitySet="Utilizerse" />
+            <End Role="OrderServicese" EntitySet="OrderServicese" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ResearchR__LabRe__1451E89E" Association="Self.FK__ResearchR__LabRe__1451E89E">
+            <End Role="Userse" EntitySet="Userse" />
+            <End Role="ResearchResults" EntitySet="ResearchResults" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ResearchR__Order__1269A02C" Association="Self.FK__ResearchR__Order__1269A02C">
+            <End Role="OrderServicese" EntitySet="OrderServicese" />
+            <End Role="ResearchResults" EntitySet="ResearchResults" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user22Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Clientse">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BirthDate" Type="DateTime" Precision="0" />
+          <Property Name="PassportData" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CompanyId" Type="Int32" />
+          <Property Name="IsDeleted" Type="Boolean" />
+          <NavigationProperty Name="Companies" Relationship="Self.FK__Clientse__Compan__6F2063EF" FromRole="Clientse" ToRole="Companies" />
+          <NavigationProperty Name="Orderse" Relationship="Self.FK__Orderse__ClientI__02333863" FromRole="Clientse" ToRole="Orderse" />
+        </EntityType>
+        <EntityType Name="Companies">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="INN" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="BankAccount" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="BIK" Type="String" MaxLength="9" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeleted" Type="Boolean" />
+          <NavigationProperty Name="Clientse" Relationship="Self.FK__Clientse__Compan__6F2063EF" FromRole="Companies" ToRole="Clientse" />
+        </EntityType>
+        <EntityType Name="LoginHistory">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserLogin" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="UserType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AttemptTime" Type="DateTime" Precision="7" />
+          <Property Name="IP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsSuccess" Type="Boolean" Nullable="false" />
+          <Property Name="ErrorMessage" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Orderse">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClientId" Type="Int32" />
+          <Property Name="CaseCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Precision="7" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TotalDays" Type="Int32" />
+          <Property Name="IsDeleted" Type="Boolean" />
+          <Property Name="CreatedByUserId" Type="Int32" />
+          <NavigationProperty Name="Clientse" Relationship="Self.FK__Orderse__ClientI__02333863" FromRole="Orderse" ToRole="Clientse" />
+          <NavigationProperty Name="Userse" Relationship="Self.FK__Orderse__Created__06F7ED80" FromRole="Orderse" ToRole="Userse" />
+        </EntityType>
+        <EntityType Name="OrderServicese">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderId" Type="Int32" />
+          <Property Name="ServiceCode" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UtilizerId" Type="Int32" />
+          <Property Name="SentToUtilizerTime" Type="DateTime" Precision="7" />
+          <Property Name="CompletedTime" Type="DateTime" Precision="7" />
+          <Property Name="ResearchResultJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IsApproved" Type="Boolean" />
+          <Property Name="Cost" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="Servicese" Relationship="Self.FK__OrderServ__Servi__0AC87E64" FromRole="OrderServicese" ToRole="Servicese" />
+          <NavigationProperty Name="Utilizerse" Relationship="Self.FK__OrderServ__Utili__0CB0C6D6" FromRole="OrderServicese" ToRole="Utilizerse" />
+          <NavigationProperty Name="ResearchResults" Relationship="Self.FK__ResearchR__Order__1269A02C" FromRole="OrderServicese" ToRole="ResearchResults" />
+        </EntityType>
+        <EntityType Name="ResearchResults">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrderServiceId" Type="Int32" />
+          <Property Name="Density" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="Dispersity" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="MercuryConc" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="CreosoteConc" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="PotassiumConc" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="HeavyMetalsConc" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="ResearchDate" Type="DateTime" Precision="7" />
+          <Property Name="LabResearcherId" Type="Int32" />
+          <NavigationProperty Name="OrderServicese" Relationship="Self.FK__ResearchR__Order__1269A02C" FromRole="ResearchResults" ToRole="OrderServicese" />
+          <NavigationProperty Name="Userse" Relationship="Self.FK__ResearchR__LabRe__1451E89E" FromRole="ResearchResults" ToRole="Userse" />
+        </EntityType>
+        <EntityType Name="Servicese">
+          <Key>
+            <PropertyRef Name="Code" />
+          </Key>
+          <Property Name="Code" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="DurationDays" Type="Int32" />
+          <Property Name="StdDeviation" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="AvailableUtilizers" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="IsDeleted" Type="Boolean" />
+          <NavigationProperty Name="OrderServicese" Relationship="Self.FK__OrderServ__Servi__0AC87E64" FromRole="Servicese" ToRole="OrderServicese" />
+        </EntityType>
+        <EntityType Name="Userse">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IP" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastEnterDate" Type="DateTime" Precision="7" />
+          <Property Name="ServicesJson" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RoleType" Type="Int32" />
+          <Property Name="PhotoPath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="IsBlocked" Type="Boolean" />
+          <Property Name="IsDeleted" Type="Boolean" />
+          <NavigationProperty Name="Orderse" Relationship="Self.FK__Orderse__Created__06F7ED80" FromRole="Userse" ToRole="Orderse" />
+          <NavigationProperty Name="ResearchResults" Relationship="Self.FK__ResearchR__LabRe__1451E89E" FromRole="Userse" ToRole="ResearchResults" />
+        </EntityType>
+        <EntityType Name="Utilizerse">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="MaxParallelTasks" Type="Int32" />
+          <Property Name="IsActive" Type="Boolean" />
+          <NavigationProperty Name="OrderServicese" Relationship="Self.FK__OrderServ__Utili__0CB0C6D6" FromRole="Utilizerse" ToRole="OrderServicese" />
+        </EntityType>
+        <Association Name="FK__Clientse__Compan__6F2063EF">
+          <End Role="Companies" Type="Self.Companies" Multiplicity="0..1" />
+          <End Role="Clientse" Type="Self.Clientse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Companies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Clientse">
+              <PropertyRef Name="CompanyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Orderse__ClientI__02333863">
+          <End Role="Clientse" Type="Self.Clientse" Multiplicity="0..1" />
+          <End Role="Orderse" Type="Self.Orderse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Clientse">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Orderse">
+              <PropertyRef Name="ClientId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Orderse__Created__06F7ED80">
+          <End Role="Userse" Type="Self.Userse" Multiplicity="0..1" />
+          <End Role="Orderse" Type="Self.Orderse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Userse">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Orderse">
+              <PropertyRef Name="CreatedByUserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderServ__Servi__0AC87E64">
+          <End Role="Servicese" Type="Self.Servicese" Multiplicity="0..1" />
+          <End Role="OrderServicese" Type="Self.OrderServicese" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Servicese">
+              <PropertyRef Name="Code" />
+            </Principal>
+            <Dependent Role="OrderServicese">
+              <PropertyRef Name="ServiceCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OrderServ__Utili__0CB0C6D6">
+          <End Role="Utilizerse" Type="Self.Utilizerse" Multiplicity="0..1" />
+          <End Role="OrderServicese" Type="Self.OrderServicese" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Utilizerse">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="OrderServicese">
+              <PropertyRef Name="UtilizerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ResearchR__Order__1269A02C">
+          <End Role="OrderServicese" Type="Self.OrderServicese" Multiplicity="0..1" />
+          <End Role="ResearchResults" Type="Self.ResearchResults" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OrderServicese">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ResearchResults">
+              <PropertyRef Name="OrderServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ResearchR__LabRe__1451E89E">
+          <End Role="Userse" Type="Self.Userse" Multiplicity="0..1" />
+          <End Role="ResearchResults" Type="Self.ResearchResults" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Userse">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ResearchResults">
+              <PropertyRef Name="LabResearcherId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="user22Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Clientse" EntityType="Self.Clientse" />
+          <EntitySet Name="Companies" EntityType="Self.Companies" />
+          <EntitySet Name="LoginHistory" EntityType="Self.LoginHistory" />
+          <EntitySet Name="Orderse" EntityType="Self.Orderse" />
+          <EntitySet Name="OrderServicese" EntityType="Self.OrderServicese" />
+          <EntitySet Name="ResearchResults" EntityType="Self.ResearchResults" />
+          <EntitySet Name="Servicese" EntityType="Self.Servicese" />
+          <EntitySet Name="Userse" EntityType="Self.Userse" />
+          <EntitySet Name="Utilizerse" EntityType="Self.Utilizerse" />
+          <AssociationSet Name="FK__Clientse__Compan__6F2063EF" Association="Self.FK__Clientse__Compan__6F2063EF">
+            <End Role="Companies" EntitySet="Companies" />
+            <End Role="Clientse" EntitySet="Clientse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Orderse__ClientI__02333863" Association="Self.FK__Orderse__ClientI__02333863">
+            <End Role="Clientse" EntitySet="Clientse" />
+            <End Role="Orderse" EntitySet="Orderse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Orderse__Created__06F7ED80" Association="Self.FK__Orderse__Created__06F7ED80">
+            <End Role="Userse" EntitySet="Userse" />
+            <End Role="Orderse" EntitySet="Orderse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderServ__Servi__0AC87E64" Association="Self.FK__OrderServ__Servi__0AC87E64">
+            <End Role="Servicese" EntitySet="Servicese" />
+            <End Role="OrderServicese" EntitySet="OrderServicese" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OrderServ__Utili__0CB0C6D6" Association="Self.FK__OrderServ__Utili__0CB0C6D6">
+            <End Role="Utilizerse" EntitySet="Utilizerse" />
+            <End Role="OrderServicese" EntitySet="OrderServicese" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ResearchR__Order__1269A02C" Association="Self.FK__ResearchR__Order__1269A02C">
+            <End Role="OrderServicese" EntitySet="OrderServicese" />
+            <End Role="ResearchResults" EntitySet="ResearchResults" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ResearchR__LabRe__1451E89E" Association="Self.FK__ResearchR__LabRe__1451E89E">
+            <End Role="Userse" EntitySet="Userse" />
+            <End Role="ResearchResults" EntitySet="ResearchResults" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user22ModelContainer" CdmEntityContainer="user22Entities">
+          <EntitySetMapping Name="Clientse">
+            <EntityTypeMapping TypeName="user22Model.Clientse">
+              <MappingFragment StoreEntitySet="Clientse">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="PassportData" ColumnName="PassportData" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Companies">
+            <EntityTypeMapping TypeName="user22Model.Companies">
+              <MappingFragment StoreEntitySet="Companies">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="INN" ColumnName="INN" />
+                <ScalarProperty Name="BankAccount" ColumnName="BankAccount" />
+                <ScalarProperty Name="BIK" ColumnName="BIK" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoginHistory">
+            <EntityTypeMapping TypeName="user22Model.LoginHistory">
+              <MappingFragment StoreEntitySet="LoginHistory">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UserLogin" ColumnName="UserLogin" />
+                <ScalarProperty Name="UserType" ColumnName="UserType" />
+                <ScalarProperty Name="AttemptTime" ColumnName="AttemptTime" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+                <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Orderse">
+            <EntityTypeMapping TypeName="user22Model.Orderse">
+              <MappingFragment StoreEntitySet="Orderse">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="CaseCode" ColumnName="CaseCode" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="TotalDays" ColumnName="TotalDays" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="CreatedByUserId" ColumnName="CreatedByUserId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderServicese">
+            <EntityTypeMapping TypeName="user22Model.OrderServicese">
+              <MappingFragment StoreEntitySet="OrderServicese">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="ServiceCode" ColumnName="ServiceCode" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="UtilizerId" ColumnName="UtilizerId" />
+                <ScalarProperty Name="SentToUtilizerTime" ColumnName="SentToUtilizerTime" />
+                <ScalarProperty Name="CompletedTime" ColumnName="CompletedTime" />
+                <ScalarProperty Name="ResearchResultJson" ColumnName="ResearchResultJson" />
+                <ScalarProperty Name="IsApproved" ColumnName="IsApproved" />
+                <ScalarProperty Name="Cost" ColumnName="Cost" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ResearchResults">
+            <EntityTypeMapping TypeName="user22Model.ResearchResults">
+              <MappingFragment StoreEntitySet="ResearchResults">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="OrderServiceId" ColumnName="OrderServiceId" />
+                <ScalarProperty Name="Density" ColumnName="Density" />
+                <ScalarProperty Name="Dispersity" ColumnName="Dispersity" />
+                <ScalarProperty Name="MercuryConc" ColumnName="MercuryConc" />
+                <ScalarProperty Name="CreosoteConc" ColumnName="CreosoteConc" />
+                <ScalarProperty Name="PotassiumConc" ColumnName="PotassiumConc" />
+                <ScalarProperty Name="HeavyMetalsConc" ColumnName="HeavyMetalsConc" />
+                <ScalarProperty Name="ResearchDate" ColumnName="ResearchDate" />
+                <ScalarProperty Name="LabResearcherId" ColumnName="LabResearcherId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Servicese">
+            <EntityTypeMapping TypeName="user22Model.Servicese">
+              <MappingFragment StoreEntitySet="Servicese">
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="DurationDays" ColumnName="DurationDays" />
+                <ScalarProperty Name="StdDeviation" ColumnName="StdDeviation" />
+                <ScalarProperty Name="AvailableUtilizers" ColumnName="AvailableUtilizers" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Userse">
+            <EntityTypeMapping TypeName="user22Model.Userse">
+              <MappingFragment StoreEntitySet="Userse">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="IP" ColumnName="IP" />
+                <ScalarProperty Name="LastEnterDate" ColumnName="LastEnterDate" />
+                <ScalarProperty Name="ServicesJson" ColumnName="ServicesJson" />
+                <ScalarProperty Name="RoleType" ColumnName="RoleType" />
+                <ScalarProperty Name="PhotoPath" ColumnName="PhotoPath" />
+                <ScalarProperty Name="IsBlocked" ColumnName="IsBlocked" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Utilizerse">
+            <EntityTypeMapping TypeName="user22Model.Utilizerse">
+              <MappingFragment StoreEntitySet="Utilizerse">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="MaxParallelTasks" ColumnName="MaxParallelTasks" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

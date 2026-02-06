@@ -1,0 +1,44 @@
+﻿<Window x:Class="pasmispr6.View.Windows.ReportsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:pasmispr6.View.Windows"
+        mc:Ignorable="d"
+        Title="Не навреди - Отчёты" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Тип отчёта:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cmbReportType" Width="250" Margin="10,0" SelectionChanged="cmbReportType_SelectionChanged">
+                <ComboBoxItem Content="Отчёт по оказанным услугам"/>
+                <ComboBoxItem Content="Контроль качества (статистика)"/>
+                <ComboBoxItem Content="График рабочего времени"/>
+            </ComboBox>
+
+            <TextBlock Text="С:" VerticalAlignment="Center" Margin="20,0,0,0"/>
+            <DatePicker x:Name="dpStart" Width="120" Margin="5,0"/>
+            <TextBlock Text="По:" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <DatePicker x:Name="dpEnd" Width="120" Margin="5,0,10,0"/>
+
+            <Button Content="Сформировать" Width="100" Click="Button_Click"  Background="Blue" Foreground="White"/>
+        </StackPanel>
+
+        <!-- Кнопки экспорта -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+            <Button Content="Сохранить в PDF" Width="120" Margin="0,0,10,0" Click="Button_Click_2"/>
+            <Button Content="Экспорт в CSV" Width="120" Click="Button_Click_1"/>
+        </StackPanel>
+
+        <!-- Таблица с данными -->
+        <DataGrid Grid.Row="2" x:Name="dgReport" AutoGenerateColumns="True" 
+                  IsReadOnly="True" AlternatingRowBackground="#FFF0F0F0"/>
+    </Grid>
+</Window>

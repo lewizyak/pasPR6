@@ -1,0 +1,32 @@
+﻿<Window x:Class="pasmispr6.View.Windows.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:pasmispr6.View.Windows"
+        mc:Ignorable="d"
+       Title="Не навреди - Авторизация" Height="500" Width="450" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <Grid>
+        <StackPanel Margin="20">
+            <Image Source="C:\Users\user15\source\repos\pr.r.6_Dmit\pr.r.6_Dmit\appdata\Логотип.png" Height="80" Margin="0,0,0,20"/>
+            <TextBlock Text="Пункт сбора опасных отходов" 
+                       FontSize="16" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <TextBlock Text="Логин:"/>
+            <TextBox x:Name="LoginTb" Height="30" Margin="0,5,0,10"/>
+
+            <TextBlock Text="Пароль:"/>
+            <PasswordBox x:Name="PasswordPb" Height="30" Margin="0,5,0,10"/>
+
+            <Button x:Name="LoginBtn" Content="Войти" Height="35" 
+                     Margin="0,20,0,0" Click="LoginBtn_Click_1"/>
+
+            <TextBlock x:Name="txtError" Foreground="Red" 
+                       TextWrapping="Wrap" Margin="0,10,0,0" TextAlignment="Center"/>
+
+            <TextBlock x:Name="txtBlockTimer" Foreground="Orange" 
+                       Visibility="Collapsed" TextAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>
